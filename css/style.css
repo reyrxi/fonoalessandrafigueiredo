@@ -351,10 +351,10 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  /* foto quadrada 510px, rosto a ~22% do topo: amplia 2,6x e leva o rosto
-     ao centro do círculo — origem = (0,5 − 0,22·s) / (1 − s) ≈ 4,5% */
-  transform: scale(2.6);
-  transform-origin: 50% 4.5%;
+  /* foto quadrada 640px, rosto a ~39% do topo: amplia 1,5x e leva o rosto
+     ao centro do círculo — origem = (0,5 − 0,39·s) / (1 − s) ≈ 17% */
+  transform: scale(1.5);
+  transform-origin: 50% 17%;
 }
 
 .hero__photo picture { display: block; } /* moldura para o recorte */
@@ -912,16 +912,15 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   .hero__photo {
     flex: 0 0 38%;
     width: auto;
-    max-width: 380px; /* limita a ampliação da foto de 510px */
+    max-width: 400px;
     border: 0;
     border-radius: var(--radius-lg);
   }
 
   .hero__photo img {
     aspect-ratio: 4 / 5;
-    /* rosto a ~35% da altura, acima do selo: origem = (0,35 − 0,22·1,8) / (1 − 1,8) ≈ 6% */
-    transform: scale(1.8);
-    transform-origin: 50% 6%;
+    /* foto de fundo liso: só o recorte 4:5, sem ampliar (rosto já a ~39% da altura) */
+    transform: none;
   }
 
   /* legenda sobre a base da foto (degradê, sem caixa própria) */
