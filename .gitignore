@@ -1,0 +1,14 @@
+# Ferramentas de IA / design (instalação local, não vai para o site)
+.claude/
+.agents/
+.impeccable/
+impeccable.sarif
+
+# Node
+node_modules/
+package-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
