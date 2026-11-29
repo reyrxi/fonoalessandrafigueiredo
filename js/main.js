@@ -1,0 +1,179 @@
+/* =========================================================
+   CONFIGURAÇÃO — edite apenas este bloco
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "5521986673924",           // DDI + DDD + número, só dígitos
+  phoneLabel: "(21) 98667-3924",
+  instagram: "fonoalessandrafigueiredo",
+  crfa: "1-9167",
+  address: "Carioca Offices · Av. Vicente de Carvalho, 909 · Vila da Penha, Rio de Janeiro – RJ · 21210-000",
+  reviews: "https://share.google/DA6h7NY64YZJDlz0e",
+  defaultMessage: "Olá, Alessandra! Gostaria de agendar uma avaliação.",
+};
+
+/* =========================================================
+   UTILITÁRIOS
+   ========================================================= */
+const whatsappUrl = (message = CONFIG.defaultMessage) =>
+  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+
+/* =========================================================
+   1. APLICA A CONFIGURAÇÃO NA PÁGINA
+   ========================================================= */
+function applyConfig() {
+  document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+    link.href = whatsappUrl();
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+
+  document.querySelectorAll("[data-instagram]").forEach((link) => {
+    link.href = `https://www.instagram.com/${CONFIG.instagram}/`;
+  });
+
+  document.querySelectorAll("[data-reviews]").forEach((link) => {
+    link.href = CONFIG.reviews;
+  });
+
+  document.querySelectorAll("[data-maps]").forEach((link) => {
+    link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.address)}`;
+  });
+
+  document.querySelectorAll("[data-config]").forEach((el) => {
+    const value = CONFIG[el.dataset.config];
+    if (value) el.textContent = value;
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+
+/* =========================================================
+   2. MENU MOBILE
+   ========================================================= */
+function initMobileMenu() {
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("nav");
+
+  const desktop = window.matchMedia("(min-width: 900px)");
+
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open); // trava a rolagem por trás do menu
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  };
+
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+  desktop.addEventListener("change", () => setOpen(false)); // fecha ao girar/redimensionar
+}
+
+/* =========================================================
+   2b. BARRA DE WHATSAPP (CELULAR)
+   Esconde a barra fixa enquanto o hero ou o formulário estão
+   na tela, para não duplicar o botão nem cobrir os campos.
+   ========================================================= */
+function initStickyCta() {
+  const cta = document.querySelector(".whatsapp-cta");
+  const targets = [document.getElementById("inicio"), document.getElementById("contato")];
+
+  if (!cta || !("IntersectionObserver" in window)) return;
+
+  const visible = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+      });
+      cta.classList.toggle("is-hidden", visible.size > 0);
+    },
+    { threshold: 0.1 }
+  );
+
+  targets.forEach((el) => el && observer.observe(el));
+}
+
+/* =========================================================
+   3. SOMBRA NO CABEÇALHO AO ROLAR
+   ========================================================= */
+function initHeaderScroll() {
+  const header = document.getElementById("header");
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+/* =========================================================
+   4. ANIMAÇÃO DE ENTRADA DOS ELEMENTOS
+   ========================================================= */
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  items.forEach((el) => observer.observe(el));
+}
+
+/* =========================================================
+   5. FORMULÁRIO → WHATSAPP
+   ========================================================= */
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  const error = document.getElementById("formError");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // form.elements evita conflito com a propriedade nativa form.name
+    const fields = form.elements;
+    const name = fields.name.value.trim();
+    const patient = fields.patient.value;
+    const message = fields.message.value.trim();
+
+    if (!name) {
+      error.hidden = false;
+      fields.name.focus();
+      return;
+    }
+    error.hidden = true;
+
+    const text = [
+      `Olá, Alessandra! Meu nome é ${name}.`,
+      `Gostaria de agendar uma avaliação (${patient.toLowerCase()}).`,
+      message && `\n${message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(whatsappUrl(text), "_blank", "noopener");
+    form.reset();
+  });
+}
+
+/* =========================================================
+   INICIALIZAÇÃO
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  applyConfig();
+  initMobileMenu();
+  initStickyCta();
+  initHeaderScroll();
+  initReveal();
+  initContactForm();
+});
