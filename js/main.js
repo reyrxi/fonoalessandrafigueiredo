@@ -190,6 +190,30 @@ function initContactForm() {
 }
 
 /* =========================================================
+   6. MAPA SOB DEMANDA
+   Troca o cartão pelo embed do Google só quando a pessoa toca,
+   evitando baixar os scripts do mapa para quem só rola a página.
+   ========================================================= */
+function initMapFacade() {
+  const frame = document.querySelector(".contact__mapframe[data-map-src]");
+  const facade = frame && frame.querySelector(".map-facade");
+  if (!facade) return;
+
+  facade.querySelector(".map-facade__action").textContent = "Carregar mapa";
+
+  facade.addEventListener("click", (e) => {
+    e.preventDefault();
+    const iframe = document.createElement("iframe");
+    iframe.src = frame.dataset.mapSrc;
+    iframe.title = frame.dataset.mapTitle;
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.allowFullscreen = true;
+    facade.replaceWith(iframe);
+    iframe.focus(); // mantém o foco do teclado no lugar do cartão
+  });
+}
+
+/* =========================================================
    INICIALIZAÇÃO
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
@@ -199,4 +223,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderScroll();
   initReveal();
   initContactForm();
+  initMapFacade();
 });
