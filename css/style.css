@@ -246,6 +246,9 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   visibility: hidden;
   transform: translateY(-8px);
   transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  /* celular deitado: a lista pode passar da altura da tela */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .nav.is-open {
@@ -670,6 +673,25 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 }
 
 /* =========================================================
+   11b. TELAS MUITO ESTREITAS (< 360px e zoom de texto alto)
+   Ponto de quebra definido pelo conteúdo: abaixo de 360px o
+   nome no cabeçalho encostava no botão de menu.
+   ========================================================= */
+@media (max-width: 359px) {
+  :root { --gutter: 1rem; }
+
+  .logo { gap: 0.45rem; }
+  .logo img { width: 34px; }
+  .logo__text { font-size: 0.82rem; }
+  .logo__text small { letter-spacing: 0.22em; }
+}
+
+/* zoom de 200%+ em celular: mantém só o ícone (o link tem aria-label) */
+@media (max-width: 299px) {
+  .logo__text { display: none; }
+}
+
+/* =========================================================
    12. TABLET (≥ 600px)
    ========================================================= */
 @media (min-width: 600px) {
@@ -737,21 +759,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
     transition: width var(--transition);
   }
 
-  .nav a:not(.btn):hover::after { width: 100%; }
-
   .nav__cta { margin-top: 0; min-height: 44px; padding-block: 0.5rem; }
-
-  /* Hover só onde existe mouse */
-  .btn:hover {
-    background: var(--color-orange-deep);
-    border-color: var(--color-orange-deep);
-    transform: translateY(-2px);
-  }
-
-  .btn--ghost:hover {
-    background: var(--color-bg-soft);
-    border-color: var(--color-blue);
-  }
 
   /* Hero em duas colunas */
   .hero { padding-block: 4rem 6rem; }
@@ -774,9 +782,6 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   /* Grades */
   .services__grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
-  .card { transition: transform var(--transition), box-shadow var(--transition); }
-  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-
   .steps__list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
   .step { flex-direction: column; }
 
@@ -792,8 +797,6 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   .about__visual { width: 100%; max-width: 380px; }
 
   .about__facts { grid-template-columns: repeat(3, 1fr); }
-
-  .proof:hover { color: var(--color-navy); }
 
   .footer__inner {
     grid-template-columns: auto 1fr auto;
@@ -823,12 +826,40 @@ h3 { font-size: 1.125rem; font-weight: 800; }
     white-space: nowrap;
   }
 
-  .whatsapp-cta:hover { transform: scale(1.08); }
-
   .whatsapp-cta.is-hidden {
     opacity: 1;
     visibility: visible;
     transform: none;
     pointer-events: auto;
   }
+}
+
+/* =========================================================
+   14. HOVER — só em aparelhos com mouse/trackpad
+   Decide pelo tipo de entrada, não pelo tamanho da tela:
+   tablets e notebooks com toque não ficam com hover "preso".
+   ========================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--color-orange-deep);
+    border-color: var(--color-orange-deep);
+    transform: translateY(-2px);
+  }
+
+  .btn--ghost:hover {
+    background: var(--color-bg-soft);
+    border-color: var(--color-blue);
+  }
+
+  .card { transition: transform var(--transition), box-shadow var(--transition); }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .proof:hover { color: var(--color-navy); }
+
+  .whatsapp-cta:hover { transform: scale(1.04); }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .nav a:not(.btn):hover::after { width: 100%; }
+  .whatsapp-cta:hover { transform: scale(1.08); }
 }
