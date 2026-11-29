@@ -7,6 +7,9 @@
   <meta name="description" content="Fonoaudióloga formada pela UFRJ e Especialista em Voz. Atendimento a crianças, adultos e idosos em linguagem, voz e motricidade orofacial na Vila da Penha, Rio de Janeiro. Agende pelo WhatsApp.">
   <meta name="theme-color" content="#ffffff">
 
+  <!-- Marca que o JS está ativo: as animações de entrada só escondem conteúdo nesse caso -->
+  <script>document.documentElement.classList.add("js");</script>
+
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
@@ -23,8 +26,9 @@
     "@type": "MedicalBusiness",
     "name": "Alessandra Figueiredo Fonoaudiologia",
     "description": "Fonoaudióloga formada pela UFRJ, Especialista em Voz. Atendimento a crianças, adultos e idosos em linguagem, voz e motricidade orofacial.",
-    "image": "img/alessandra.jpg",
-    "logo": "img/logotipo.png",
+    "url": "https://reyrxi.github.io/fonoalessandrafigueiredo/",
+    "image": "https://reyrxi.github.io/fonoalessandrafigueiredo/img/alessandra.jpg",
+    "logo": "https://reyrxi.github.io/fonoalessandrafigueiredo/img/logotipo.png",
     "telephone": "+55-21-98667-3924",
     "address": {
       "@type": "PostalAddress",
@@ -59,7 +63,7 @@
         <a href="#como-agendar">Como agendar</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
-        <a href="#" class="btn nav__cta" data-whatsapp>Agendar</a>
+        <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn nav__cta" data-whatsapp target="_blank" rel="noopener">Agendar</a>
       </nav>
     </div>
   </header>
@@ -84,11 +88,11 @@
           </p>
 
           <div class="hero__actions">
-            <a href="#" class="btn" data-whatsapp>Marcar uma consulta</a>
+            <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn" data-whatsapp target="_blank" rel="noopener">Marcar uma consulta</a>
             <a href="#atendimentos" class="btn btn--ghost">Ver atendimentos</a>
           </div>
 
-          <a href="#" class="proof" data-reviews target="_blank" rel="noopener">
+          <a href="https://share.google/DA6h7NY64YZJDlz0e" class="proof" data-reviews target="_blank" rel="noopener">
             <span class="proof__stars" aria-hidden="true">★★★★★</span>
             <span>Nota 5,0 · <u>26 avaliações no Google</u></span>
           </a>
@@ -200,7 +204,7 @@
           </ul>
           <p>
             Acompanhe dicas e conteúdos no Instagram:
-            <a href="#" data-instagram target="_blank" rel="noopener">@fonoalessandrafigueiredo</a>
+            <a href="https://www.instagram.com/fonoalessandrafigueiredo/" data-instagram target="_blank" rel="noopener">@fonoalessandrafigueiredo</a>
           </p>
         </div>
       </div>
@@ -214,8 +218,8 @@
           <p>Preencha os campos e a mensagem abre pronta no WhatsApp da Alessandra.</p>
 
           <ul class="contact__list">
-            <li><strong>WhatsApp</strong><a href="#" data-whatsapp data-config="phoneLabel">(21) 98667-3924</a></li>
-            <li><strong>Instagram</strong><a href="#" data-instagram target="_blank" rel="noopener">@fonoalessandrafigueiredo</a></li>
+            <li><strong>WhatsApp</strong><a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." data-whatsapp target="_blank" rel="noopener" data-config="phoneLabel">(21) 98667-3924</a></li>
+            <li><strong>Instagram</strong><a href="https://www.instagram.com/fonoalessandrafigueiredo/" data-instagram target="_blank" rel="noopener">@fonoalessandrafigueiredo</a></li>
             <li>
               <strong>Endereço</strong>
               <address>
@@ -224,9 +228,9 @@
                 Vila da Penha, Rio de Janeiro – RJ<br>
                 CEP 21210-000
               </address>
-              <a href="#" data-maps target="_blank" rel="noopener" class="contact__map">Como chegar →</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Carioca%20Offices%2C%20Av.%20Vicente%20de%20Carvalho%2C%20909%2C%20Vila%20da%20Penha%2C%20Rio%20de%20Janeiro%20-%20RJ" data-maps target="_blank" rel="noopener" class="contact__map">Como chegar →</a>
             </li>
-            <li><strong>Avaliações</strong><a href="#" data-reviews target="_blank" rel="noopener">★ 5,0 no Google</a></li>
+            <li><strong>Avaliações</strong><a href="https://share.google/DA6h7NY64YZJDlz0e" data-reviews target="_blank" rel="noopener">★ 5,0 no Google</a></li>
           </ul>
 
           <div class="contact__mapframe">
@@ -239,10 +243,14 @@
           </div>
         </div>
 
-        <form class="form reveal" id="contactForm" novalidate>
+        <!-- Sem JS, o envio ainda abre a conversa no WhatsApp (sem a mensagem pronta) -->
+        <form class="form reveal" id="contactForm" action="https://wa.me/5521986673924"
+              method="get" target="_blank" novalidate>
           <div class="form__field">
-            <label for="name">Seu nome</label>
-            <input type="text" id="name" name="name" required autocomplete="name" enterkeyhint="next">
+            <label for="name">Seu nome <span class="required">(obrigatório)</span></label>
+            <input type="text" id="name" name="name" required maxlength="80"
+                   autocomplete="name" enterkeyhint="next" aria-describedby="formError">
+            <p class="form__error" id="formError" hidden>Digite seu nome para a Alessandra saber com quem está falando.</p>
           </div>
           <div class="form__field">
             <label for="patient">Para quem é o atendimento?</label>
@@ -254,9 +262,8 @@
           </div>
           <div class="form__field">
             <label for="message">O que você tem percebido? <span class="optional">(opcional)</span></label>
-            <textarea id="message" name="message" rows="4"></textarea>
+            <textarea id="message" name="message" rows="4" maxlength="600"></textarea>
           </div>
-          <p class="form__error" id="formError" role="alert" hidden>Por favor, informe seu nome.</p>
           <button type="submit" class="btn btn--full">Enviar pelo WhatsApp</button>
         </form>
       </div>
@@ -269,13 +276,13 @@
     <div class="container footer__inner">
       <img src="img/logotipo-branco.svg" width="160" height="101" loading="lazy"
            alt="Alessandra Figueiredo Fonoaudiologia">
-      <p>© <span id="year"></span> Alessandra Figueiredo · CRFa <span data-config="crfa">1-9167</span></p>
-      <a href="#" data-instagram target="_blank" rel="noopener">Instagram</a>
+      <p>© <span id="year">2026</span> Alessandra Figueiredo · CRFa <span data-config="crfa">1-9167</span></p>
+      <a href="https://www.instagram.com/fonoalessandrafigueiredo/" data-instagram target="_blank" rel="noopener">Instagram</a>
     </div>
   </footer>
 
   <!-- Barra fixa de agendamento (celular) / botão flutuante (desktop) -->
-  <a href="#" class="whatsapp-cta" data-whatsapp aria-label="Agendar pelo WhatsApp">
+  <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="whatsapp-cta" data-whatsapp target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
     <span class="whatsapp-cta__label">Agendar pelo WhatsApp</span>
   </a>

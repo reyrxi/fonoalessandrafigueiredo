@@ -25,6 +25,8 @@
   --color-muted: #5a6270;
   --color-line: #e3e9ef;
   --color-whatsapp: #25d366;
+  --color-whatsapp-ink: #0b3d1e; /* texto/ícone sobre o verde: contraste ~6:1 */
+  --color-error: #b3261e;
 
   /* Tipografia */
   --font: "Nunito", system-ui, -apple-system, sans-serif;
@@ -141,8 +143,8 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 
 .btn--full { width: 100%; }
 
-/* Animação de entrada */
-.reveal {
+/* Animação de entrada — só esconde quando o JS está ativo (classe .js no <html>) */
+.js .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -152,7 +154,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* =========================================================
@@ -589,17 +591,21 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   transition: border-color var(--transition), background var(--transition);
 }
 
+/* foco: mantém o contorno global de :focus-visible e reforça a borda */
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
-  outline: none;
   border-color: var(--color-blue);
   background: var(--color-bg);
 }
 
+.form input[aria-invalid="true"] { border-color: var(--color-error); }
+
+.form .required { font-weight: 400; color: var(--color-muted); }
+
 .form textarea { resize: vertical; }
 
-.form__error { color: #b3261e; font-size: 0.9rem; font-weight: 600; }
+.form__error { color: var(--color-error); font-size: 0.9rem; font-weight: 600; }
 
 /* =========================================================
    10. RODAPÉ
@@ -646,18 +652,21 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   height: var(--cta-h);
   border-radius: 999px;
   background: var(--color-whatsapp);
-  color: #0b3d1e;
+  color: var(--color-whatsapp-ink);
   font-weight: 900;
   font-size: 1.05rem;
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
-  transition: transform var(--transition), opacity var(--transition);
+  transition: transform var(--transition), opacity var(--transition), visibility 0s;
 }
 
-/* some quando o hero ou o formulário já estão na tela */
+/* some quando o hero ou o formulário já estão na tela;
+   visibility tira o link da ordem do Tab (só depois da animação de saída) */
 .whatsapp-cta.is-hidden {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(150%);
   pointer-events: none;
+  transition: transform var(--transition), opacity var(--transition), visibility 0s linear 0.25s;
 }
 
 /* =========================================================
@@ -801,7 +810,6 @@ h3 { font-size: 1.125rem; font-weight: 800; }
     bottom: 1.5rem;
     width: 60px;
     height: 60px;
-    color: #fff;
   }
 
   .whatsapp-cta svg { width: 30px; height: 30px; }
@@ -819,6 +827,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 
   .whatsapp-cta.is-hidden {
     opacity: 1;
+    visibility: visible;
     transform: none;
     pointer-events: auto;
   }

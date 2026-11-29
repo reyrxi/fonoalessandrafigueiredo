@@ -65,7 +65,12 @@ function initMobileMenu() {
 
   toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus(); // devolve o foco ao botão que abriu o menu
+    }
+  });
   desktop.addEventListener("change", () => setOpen(false)); // fecha ao girar/redimensionar
 }
 
@@ -136,22 +141,32 @@ function initReveal() {
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const error = document.getElementById("formError");
+  // form.elements evita conflito com a propriedade nativa form.name
+  const fields = form.elements;
+
+  const setNameError = (show) => {
+    error.hidden = !show;
+    fields.name.setAttribute("aria-invalid", String(show));
+  };
+
+  // some com o erro assim que a pessoa começa a digitar
+  fields.name.addEventListener("input", () => {
+    if (fields.name.value.trim()) setNameError(false);
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    // form.elements evita conflito com a propriedade nativa form.name
-    const fields = form.elements;
     const name = fields.name.value.trim();
     const patient = fields.patient.value;
     const message = fields.message.value.trim();
 
     if (!name) {
-      error.hidden = false;
-      fields.name.focus();
+      setNameError(true);
+      fields.name.focus(); // leitor de tela lê o erro via aria-describedby
       return;
     }
-    error.hidden = true;
+    setNameError(false);
 
     const text = [
       `Olá, Alessandra! Meu nome é ${name}.`,
@@ -161,7 +176,11 @@ function initContactForm() {
       .filter(Boolean)
       .join("\n");
 
-    window.open(whatsappUrl(text), "_blank", "noopener");
+    // se o navegador bloquear a nova aba, abre na mesma
+    // (sem a flag "noopener": com ela, window.open sempre retorna null)
+    const tab = window.open(whatsappUrl(text), "_blank");
+    if (tab) tab.opener = null;
+    else window.location.href = whatsappUrl(text);
     form.reset();
   });
 }
