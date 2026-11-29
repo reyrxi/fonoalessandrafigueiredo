@@ -145,6 +145,7 @@ function initReveal() {
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const error = document.getElementById("formError");
+  const status = document.getElementById("formStatus");
   // form.elements evita conflito com a propriedade nativa form.name
   const fields = form.elements;
 
@@ -183,9 +184,14 @@ function initContactForm() {
     // se o navegador bloquear a nova aba, abre na mesma
     // (sem a flag "noopener": com ela, window.open sempre retorna null)
     const tab = window.open(whatsappUrl(text), "_blank");
-    if (tab) tab.opener = null;
-    else window.location.href = whatsappUrl(text);
-    form.reset();
+    if (tab) {
+      tab.opener = null;
+      status.textContent = "Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.";
+      form.reset(); // só limpa quando a conversa abriu de fato
+    } else {
+      // pop-up bloqueado: abre na mesma aba e mantém o que foi digitado (volta com "Voltar")
+      window.location.href = whatsappUrl(text);
+    }
   });
 }
 
