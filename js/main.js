@@ -18,6 +18,10 @@ const CONFIG = {
 const whatsappUrl = (message = CONFIG.defaultMessage) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 
+// O script carregou: só a partir daqui os cards podem começar escondidos
+// para a entrada animada. Se este arquivo falhar, nada fica invisível.
+document.documentElement.classList.add("js-ready");
+
 /* =========================================================
    1. APLICA A CONFIGURAÇÃO NA PÁGINA
    ========================================================= */
@@ -137,6 +141,19 @@ function initReveal() {
   );
 
   items.forEach((el) => observer.observe(el));
+
+  // atalho do topo (#tea, #voz…): o card de destino aparece na hora,
+  // nunca como caixa transparente
+  const showTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (target && target.classList.contains("reveal")) {
+      target.classList.add("is-visible");
+      observer.unobserve(target);
+    }
+  };
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
 }
 
 /* =========================================================
