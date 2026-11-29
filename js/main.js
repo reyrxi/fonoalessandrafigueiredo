@@ -8,6 +8,7 @@ const CONFIG = {
   crfa: "1-9167",
   address: "Carioca Offices · Av. Vicente de Carvalho, 909 · Vila da Penha, Rio de Janeiro – RJ · 21210-000",
   reviews: "https://share.google/DA6h7NY64YZJDlz0e",
+  maps: "https://maps.app.goo.gl/ajNGjw1WaLCaJvEa9", // ficha "Alessandra Figueiredo- Falaê" no Google Maps
   defaultMessage: "Olá, Alessandra! Gostaria de agendar uma avaliação.",
 };
 
@@ -36,7 +37,7 @@ function applyConfig() {
   });
 
   document.querySelectorAll("[data-maps]").forEach((link) => {
-    link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.address)}`;
+    link.href = CONFIG.maps;
   });
 
   document.querySelectorAll("[data-config]").forEach((el) => {
