@@ -149,6 +149,7 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 52px;
   padding: 0.8rem 1.5rem;
   border: 2px solid var(--color-orange-dark);
@@ -163,6 +164,21 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
 }
 
 .btn:active { transform: scale(0.98); }
+
+.btn__icon { flex-shrink: 0; }
+
+/* onda de voz como divisor (mesmo traço do título) */
+.wave-divider {
+  display: block;
+  width: 120px;
+  height: 14px;
+  margin-bottom: 1.25rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
 
 .btn--ghost {
   background: transparent;
@@ -523,36 +539,58 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
 .steps h2,
 .steps h3 { color: var(--color-on-dark); }
 
-.steps__list {
+/* Passos como conversa: os balões do logotipo
+   (âmbar = você, ciano = Alessandra), com rabinho apontando para baixo */
+.chat {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.4rem;
+  max-width: 720px;
 }
 
-.step {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
+.chat__msg {
+  position: relative;
+  max-width: 88%;
+  padding: 0.9rem 1.15rem 1rem;
+  border-radius: 20px;
+  color: var(--color-navy);
 }
 
-.step__num {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--color-orange-dark);
-  color: var(--color-on-dark);
+.chat__msg::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  border: 10px solid transparent;
+  border-bottom: 0;
+}
+
+.chat__msg--you {
+  justify-self: start;
+  background: var(--color-amber);
+  border-bottom-left-radius: 6px;
+}
+
+.chat__msg--you::after { left: 18px; border-top-color: var(--color-amber); }
+
+.chat__msg--her {
+  justify-self: end;
+  background: var(--color-cyan);
+  border-bottom-right-radius: 6px;
+}
+
+.chat__msg--her::after { right: 18px; border-top-color: var(--color-cyan); }
+
+.chat__who {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
   font-weight: 900;
-  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.step:nth-child(2) .step__num { background: var(--color-cyan); color: var(--color-navy); }
-.step:nth-child(3) .step__num { background: var(--color-amber); color: var(--color-navy); }
+.steps .chat__msg h3 { color: var(--color-navy); margin-bottom: 0.15rem; }
 
-.step h3 { margin-bottom: 0.2rem; }
-
-.steps__cta { margin-top: 2rem; }
+.steps__cta { margin-top: 2.25rem; }
 
 /* =========================================================
    8. SOBRE
@@ -736,6 +774,25 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
 
 .form__error { color: var(--color-error); font-size: 0.9rem; font-weight: 600; }
 
+/* prévia da mensagem como balão "você" (só com JS, que monta o texto) */
+.form__preview { display: none; }
+.js .form__preview { display: grid; gap: 0.5rem; }
+
+.form__preview-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.form__preview-bubble {
+  max-width: 100%;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .form__status:empty { display: none; }
 .form__status {
   padding: 0.75rem 1rem;
@@ -791,11 +848,12 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   gap: 0.6rem;
   height: var(--cta-h);
   border-radius: 999px;
-  background: var(--color-whatsapp);
-  color: var(--color-whatsapp-ink);
+  /* mesma cor de todos os botões "Agendar avaliação" */
+  background: var(--color-orange-dark);
+  color: var(--color-on-dark);
   font-weight: 900;
   font-size: 1.05rem;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.35);
   transition: transform var(--transition), opacity var(--transition), visibility 0s;
 }
 
@@ -947,8 +1005,6 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   /* Grades */
   .services__grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
-  .steps__list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .step { flex-direction: column; }
 
   .contact__inner {
     grid-template-columns: 1fr 1fr;

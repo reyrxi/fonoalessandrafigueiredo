@@ -154,6 +154,26 @@ function initContactForm() {
     fields.name.setAttribute("aria-invalid", String(show));
   };
 
+  const preview = document.getElementById("msgPreview");
+
+  // texto da mensagem: o mesmo para a prévia e para o envio
+  const buildMessage = () => {
+    const name = fields.name.value.trim();
+    const message = fields.message.value.trim();
+    return [
+      `Olá, Alessandra! Meu nome é ${name || "…"}.`,
+      `Gostaria de agendar uma avaliação (${fields.patient.value.toLowerCase()}).`,
+      message && `\n${message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  };
+
+  const updatePreview = () => { if (preview) preview.textContent = buildMessage(); };
+  form.addEventListener("input", updatePreview);
+  form.addEventListener("reset", () => setTimeout(updatePreview)); // depois que os campos limpam
+  updatePreview();
+
   // some com o erro assim que a pessoa começa a digitar
   fields.name.addEventListener("input", () => {
     if (fields.name.value.trim()) setNameError(false);
@@ -162,24 +182,14 @@ function initContactForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const name = fields.name.value.trim();
-    const patient = fields.patient.value;
-    const message = fields.message.value.trim();
-
-    if (!name) {
+    if (!fields.name.value.trim()) {
       setNameError(true);
       fields.name.focus(); // leitor de tela lê o erro via aria-describedby
       return;
     }
     setNameError(false);
 
-    const text = [
-      `Olá, Alessandra! Meu nome é ${name}.`,
-      `Gostaria de agendar uma avaliação (${patient.toLowerCase()}).`,
-      message && `\n${message}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const text = buildMessage();
 
     // se o navegador bloquear a nova aba, abre na mesma
     // (sem a flag "noopener": com ela, window.open sempre retorna null)

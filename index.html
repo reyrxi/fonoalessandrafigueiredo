@@ -46,6 +46,11 @@
 </head>
 <body>
 
+  <!-- ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </svg>
+
   <!-- ========== CABEÇALHO ========== -->
   <header class="header" id="header">
     <div class="container header__inner">
@@ -66,7 +71,7 @@
         <a href="#como-agendar">Como agendar</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
-        <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn nav__cta" data-whatsapp target="_blank" rel="noopener">Agendar avaliação</a>
+        <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn nav__cta" data-whatsapp target="_blank" rel="noopener"><svg class="btn__icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Agendar avaliação</a>
       </nav>
     </div>
   </header>
@@ -97,7 +102,7 @@
           </p>
 
           <div class="hero__actions">
-            <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn" data-whatsapp target="_blank" rel="noopener">Agendar avaliação</a>
+            <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn" data-whatsapp target="_blank" rel="noopener"><svg class="btn__icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Agendar avaliação</a>
             <a href="#atendimentos" class="btn btn--ghost">Ver atendimentos</a>
           </div>
 
@@ -162,31 +167,25 @@
           <h2>Sem espera: a conversa começa no seu WhatsApp</h2>
         </header>
 
-        <ol class="steps__list">
-          <li class="step">
-            <span class="step__num">1</span>
-            <div>
-              <h3>Chame no WhatsApp</h3>
-              <p>Conte rapidamente o que você ou seu filho precisam.</p>
-            </div>
+        <ol class="chat" aria-label="Como agendar, passo a passo">
+          <li class="chat__msg chat__msg--you">
+            <span class="chat__who">Você</span>
+            <h3>Chame no WhatsApp</h3>
+            <p>Conte rapidamente o que você ou seu filho precisam.</p>
           </li>
-          <li class="step">
-            <span class="step__num">2</span>
-            <div>
-              <h3>Escolha o horário</h3>
-              <p>Veja os horários disponíveis e confirme sua consulta.</p>
-            </div>
+          <li class="chat__msg chat__msg--her">
+            <span class="chat__who">Alessandra</span>
+            <h3>Escolha o horário</h3>
+            <p>Veja os horários disponíveis e confirme sua consulta.</p>
           </li>
-          <li class="step">
-            <span class="step__num">3</span>
-            <div>
-              <h3>Faça a avaliação</h3>
-              <p>Receba o plano de terapia indicado para o seu caso.</p>
-            </div>
+          <li class="chat__msg chat__msg--you">
+            <span class="chat__who">Você</span>
+            <h3>Faça a avaliação</h3>
+            <p>Receba o plano de terapia indicado para o seu caso.</p>
           </li>
         </ol>
 
-        <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn steps__cta" data-whatsapp target="_blank" rel="noopener">Agendar avaliação</a>
+        <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="btn steps__cta" data-whatsapp target="_blank" rel="noopener"><svg class="btn__icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Agendar avaliação</a>
       </div>
     </section>
 
@@ -195,6 +194,7 @@
       <div class="container about__inner">
         <!-- a foto agora está no topo; aqui fica o texto, sem repetir a imagem -->
         <div class="about__text">
+          <svg class="wave-divider" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 7 Q 9 1 16 7 T 30 7 T 44 7 T 58 7 T 72 7 T 86 7 T 100 7 T 114 7 T 128 7 T 142 7 T 156 7 T 170 7 T 184 7 T 198 7"/></svg>
           <h2>Alessandra Figueiredo</h2>
           <p class="about__crfa">Fonoaudióloga · CRFa <span data-config="crfa">1-9167</span></p>
           <p>
@@ -242,7 +242,11 @@
             <label for="message">O que você tem percebido? <span class="optional">(opcional)</span></label>
             <textarea id="message" name="message" rows="4" maxlength="600"></textarea>
           </div>
-          <button type="submit" class="btn btn--full">Agendar avaliação pelo WhatsApp</button>
+          <div class="form__preview" aria-hidden="true">
+            <span class="form__preview-label">Prévia da mensagem no WhatsApp</span>
+            <p class="chat__msg chat__msg--you form__preview-bubble" id="msgPreview"></p>
+          </div>
+          <button type="submit" class="btn btn--full"><svg class="btn__icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Agendar avaliação pelo WhatsApp</button>
           <p class="form__status" id="formStatus" role="status"></p>
         </form>
 
@@ -295,7 +299,7 @@
 
   <!-- Barra fixa de agendamento (celular) / botão flutuante (desktop) -->
   <a href="https://wa.me/5521986673924?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." class="whatsapp-cta" data-whatsapp target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    <svg width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
     <span class="whatsapp-cta__label">Agendar avaliação</span>
   </a>
 
