@@ -111,7 +111,9 @@ h1, h2, h3, h4 {
 
 h1 { font-size: clamp(1.9rem, 7.5vw, 3.2rem); letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.55rem, 6vw, 2.25rem); }
-h3, h4 { font-size: 1.125rem; font-weight: 800; }
+/* escala: corpo 16 → títulos de card/balão 20 (1,25×) → grupo 23,2 → h2 até 36 */
+h3 { font-size: 1.45rem; }
+h4 { font-size: 1.25rem; font-weight: 800; }
 
 p, li, address { text-wrap: pretty; } /* evita palavra sozinha na última linha */
 
@@ -504,7 +506,6 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   align-content: start;
 }
 
-.service-group__title { font-size: 1.3rem; font-weight: 900; }
 
 .services__grid {
   display: grid;
@@ -602,7 +603,8 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   text-transform: uppercase;
 }
 
-.steps .chat__msg h3 { color: var(--color-navy); margin-bottom: 0.15rem; }
+/* título do balão: compacto, como uma mensagem (não um título de seção) */
+.steps .chat__msg h3 { color: var(--color-navy); margin-bottom: 0.15rem; font-size: 1.25rem; font-weight: 800; }
 
 .steps__cta { margin-top: 2.25rem; }
 
