@@ -24,6 +24,10 @@
   --color-text: #1f2733;
   --color-muted: #5a6270;
   --color-line: #e3e9ef;
+  --color-on-dark: #ffffff;        /* títulos e links sobre o azul-escuro */
+  --color-on-dark-muted: #cfd6df;  /* texto corrido sobre o azul-escuro */
+  --color-on-dark-soft: #aeb7c2;   /* texto secundário do rodapé */
+  --color-selection: #ffe2c7;      /* seleção de texto (laranja claro da marca) */
   --color-whatsapp: #25d366;
   --color-whatsapp-ink: #0b3d1e; /* texto/ícone sobre o verde: contraste ~6:1 */
   --color-error: #b3261e;
@@ -43,6 +47,7 @@
   --cta-h: 56px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --transition: 0.25s ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* saída exponencial suave */
 }
 
 /* =========================================================
@@ -92,10 +97,17 @@ h1 { font-size: clamp(1.9rem, 7.5vw, 3.2rem); letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.55rem, 6vw, 2.25rem); }
 h3 { font-size: 1.125rem; font-weight: 800; }
 
+p, li, address { text-wrap: pretty; } /* evita palavra sozinha na última linha */
+
 :focus-visible {
   outline: 3px solid var(--color-blue);
   outline-offset: 3px;
 }
+
+/* superfícies do navegador nas cores da marca */
+::selection { background: var(--color-selection); color: var(--color-navy); }
+input, textarea { caret-color: var(--color-orange-dark); }
+select, input, textarea { accent-color: var(--color-orange-dark); }
 
 /* =========================================================
    3. UTILITÁRIOS
@@ -126,7 +138,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   border: 2px solid var(--color-orange-dark);
   border-radius: 999px;
   background: var(--color-orange-dark);
-  color: #fff;
+  color: var(--color-on-dark);
   font-weight: 800;
   font-size: 1rem;
   text-align: center;
@@ -147,8 +159,8 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 /* Animação de entrada — só esconde quando o JS está ativo (classe .js no <html>) */
 .js .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
 }
 
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -321,6 +333,11 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   color: var(--color-muted);
 }
 
+.proof__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .proof__stars {
   color: var(--color-amber);
   letter-spacing: 2px;
@@ -389,12 +406,11 @@ h3 { font-size: 1.125rem; font-weight: 800; }
    ========================================================= */
 .steps {
   background: var(--color-navy);
-  color: #cfd6df;
+  color: var(--color-on-dark-muted);
 }
 
 .steps h2,
-.steps h3 { color: #fff; }
-
+.steps h3 { color: var(--color-on-dark); }
 
 .steps__list {
   display: grid;
@@ -415,7 +431,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   height: 44px;
   border-radius: 12px;
   background: var(--color-orange-dark);
-  color: #fff;
+  color: var(--color-on-dark);
   font-weight: 900;
   font-size: 1.15rem;
 }
@@ -442,11 +458,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  background: linear-gradient(160deg, #ffe4c2, #d6f1fa);
-  display: grid;
-  place-items: center;
-  color: var(--color-muted);
-  font-weight: 700;
+  background: var(--color-bg-soft); /* aparece só enquanto a foto carrega */
   overflow: hidden;
 }
 
@@ -454,7 +466,6 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* mantém o rosto no enquadramento do arco */
 }
 
 .about__text h2 { margin-bottom: 0.25rem; }
@@ -479,7 +490,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   flex-direction: column;
   padding: 0.75rem 1rem;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--fact-color, var(--color-orange)) 12%, white);
+  background: color-mix(in srgb, var(--fact-color, var(--color-orange)) 12%, var(--color-bg));
   font-weight: 700;
 }
 
@@ -617,7 +628,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
 .footer {
   padding-block: 2.5rem;
   background: var(--color-navy);
-  color: #aeb7c2;
+  color: var(--color-on-dark-soft);
   font-size: 0.9rem;
 }
 
@@ -634,7 +645,7 @@ h3 { font-size: 1.125rem; font-weight: 800; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #fff;
+  color: var(--color-on-dark);
   font-weight: 700;
 }
 
