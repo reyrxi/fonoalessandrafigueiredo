@@ -64,6 +64,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
+  /* ao navegar com Tab, o item focado não para embaixo da barra fixa do WhatsApp */
+  scroll-padding-bottom: calc(var(--cta-h) + 1.5rem + var(--safe-bottom));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -731,6 +733,7 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   :root { --header-h: 80px; }
 
   body { padding-bottom: 0; }
+  html { scroll-padding-bottom: 0; } /* no desktop a barra vira botão redondo no canto */
 
   .section { padding: 6rem 0; }
   .section__head { max-width: 620px; margin-bottom: 3rem; }

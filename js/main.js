@@ -56,10 +56,13 @@ function initMobileMenu() {
   const nav = document.getElementById("nav");
 
   const desktop = window.matchMedia("(min-width: 900px)");
+  // o que fica atrás do menu em tela cheia: sai do Tab e do leitor de tela enquanto ele está aberto
+  const behind = document.querySelectorAll("main, footer, .whatsapp-cta");
 
   const setOpen = (open) => {
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open); // trava a rolagem por trás do menu
+    behind.forEach((el) => { el.inert = open; });
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   };
