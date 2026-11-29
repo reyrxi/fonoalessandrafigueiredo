@@ -102,7 +102,7 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 ul, ol { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-weight: 900;
   line-height: 1.15;
   color: var(--color-navy);
@@ -111,7 +111,7 @@ h1, h2, h3 {
 
 h1 { font-size: clamp(1.9rem, 7.5vw, 3.2rem); letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.55rem, 6vw, 2.25rem); }
-h3 { font-size: 1.125rem; font-weight: 800; }
+h3, h4 { font-size: 1.125rem; font-weight: 800; }
 
 p, li, address { text-wrap: pretty; } /* evita palavra sozinha na última linha */
 
@@ -205,11 +205,9 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* atraso por posição na lista, limitado a 300ms no total */
-.services__grid > :nth-child(2) { transition-delay: 60ms; }
-.services__grid > :nth-child(3) { transition-delay: 120ms; }
-.services__grid > :nth-child(4) { transition-delay: 180ms; }
-.services__grid > :nth-child(5) { transition-delay: 240ms; }
-.services__grid > :nth-child(6) { transition-delay: 300ms; }
+/* cada grupo é uma lista curta: atraso por posição, no máximo 160ms */
+.services__grid > :nth-child(2) { transition-delay: 80ms; }
+.services__grid > :nth-child(3) { transition-delay: 160ms; }
 
 /* Feedback curto: erro do formulário e mapa carregado */
 @keyframes fade-in { from { opacity: 0; } }
@@ -493,6 +491,21 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
    ========================================================= */
 .services { background: var(--color-bg-soft); }
 
+/* Atendimentos agrupados por público: espaço maior entre grupos
+   do que entre cards, para o agrupamento vir da proximidade */
+.services__groups {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.service-group {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.service-group__title { font-size: 1.3rem; font-weight: 900; }
+
 .services__grid {
   display: grid;
   gap: 0.9rem;
@@ -510,19 +523,20 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
 .card--amber  { --card-color: var(--color-amber); }
 .card--cyan   { --card-color: var(--color-cyan); }
 
-.card h3 {
+.card h4 {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* marcador na 1ª linha quando o título quebra */
   gap: 0.6rem;
   margin-bottom: 0.3rem;
 }
 
 /* marcador quadrado nas cores do logotipo (eco dos blocos da marca) */
-.card h3::before {
+.card h4::before {
   content: "";
   flex-shrink: 0;
   width: 12px;
   height: 12px;
+  margin-top: 0.3em; /* centro óptico da 1ª linha */
   border-radius: 3px;
   background: var(--card-color, var(--color-orange));
 }
@@ -1010,6 +1024,16 @@ select, input, textarea { accent-color: var(--color-orange-dark); }
   .chips { justify-content: flex-start; }
 
   /* Grades */
+  /* nome do grupo à esquerda, cards à direita (3 colunas fixas: os grupos alinham) */
+  .services__groups { gap: 3rem; }
+
+  .service-group {
+    grid-template-columns: 200px 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .service-group__title { padding-top: 1.25rem; }
+
   .services__grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 
 
