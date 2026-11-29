@@ -161,7 +161,7 @@ function initContactForm() {
     const name = fields.name.value.trim();
     const message = fields.message.value.trim();
     return [
-      `Olá, Alessandra! Meu nome é ${name || "…"}.`,
+      name ? `Olá, Alessandra! Meu nome é ${name}.` : "Olá, Alessandra!",
       `Gostaria de agendar uma avaliação (${fields.patient.value.toLowerCase()}).`,
       message && `\n${message}`,
     ]
