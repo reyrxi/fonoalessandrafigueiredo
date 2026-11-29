@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -49,8 +49,10 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#inicio" class="logo" aria-label="Alessandra Figueiredo Fonoaudiologia — início">
-        <img src="img/icone.png" srcset="img/icone.png 1x, img/icone@2x.png 2x"
-             width="40" height="42" alt="">
+        <picture>
+          <source type="image/webp" srcset="img/icone-48.webp 1x, img/icone-96.webp 2x">
+          <img src="img/icone.png" width="40" height="42" alt="">
+        </picture>
         <span class="logo__text">Alessandra Figueiredo<small>Fonoaudiologia</small></span>
       </a>
 
@@ -74,10 +76,14 @@
     <section class="hero" id="inicio">
       <div class="container hero__inner">
         <div class="hero__brand">
-          <img src="img/logotipo.png" srcset="img/logotipo.png 640w, img/logotipo@2x.png 1280w"
-               sizes="(min-width: 900px) 460px, 240px"
-               width="640" height="403"
-               alt="Logotipo Alessandra Figueiredo Fonoaudiologia">
+          <!-- imagem principal do topo: carrega com prioridade -->
+          <picture>
+            <source type="image/webp"
+                    srcset="img/logotipo-480.webp 480w, img/logotipo-720.webp 720w, img/logotipo-960.webp 960w"
+                    sizes="(min-width: 900px) 460px, 240px">
+            <img src="img/logotipo.png" width="640" height="403" fetchpriority="high"
+                 alt="Logotipo Alessandra Figueiredo Fonoaudiologia">
+          </picture>
         </div>
 
         <div class="hero__content">
@@ -182,8 +188,11 @@
       <div class="container about__inner">
         <div class="about__visual reveal">
           <div class="about__photo">
-            <img src="img/alessandra.jpg" width="510" height="510" loading="lazy"
-                 alt="Alessandra Figueiredo, fonoaudióloga, de jaleco e sorrindo">
+            <picture>
+              <source type="image/webp" srcset="img/alessandra.webp">
+              <img src="img/alessandra.jpg" width="510" height="510" loading="lazy" decoding="async"
+                   alt="Alessandra Figueiredo, fonoaudióloga, de jaleco e sorrindo">
+            </picture>
           </div>
         </div>
         <div class="about__text reveal">
@@ -274,7 +283,7 @@
   <!-- ========== RODAPÉ ========== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <img src="img/logotipo-branco.svg" width="160" height="101" loading="lazy"
+      <img src="img/logotipo-branco.svg" width="160" height="101" loading="lazy" decoding="async"
            alt="Alessandra Figueiredo Fonoaudiologia">
       <p>© <span id="year">2026</span> Alessandra Figueiredo · CRFa <span data-config="crfa">1-9167</span></p>
       <a href="https://www.instagram.com/fonoalessandrafigueiredo/" data-instagram target="_blank" rel="noopener">Instagram</a>
